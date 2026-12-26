@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.0.3
+
+- **Chore:** the dev dependency `test` moves to 1.34.0. The library code and the `intl` range are unchanged.
+- **Example:** the app moves to `material_ui` 1.14.0, Gradle 9.9.4, AGP 9.5.3 and Kotlin 2.5.0.
+
 ## 3.0.2
 
 - **Chore:** CI pins every GitHub Action to the full commit SHA of its latest release, and each workflow gets only the permissions it uses.
