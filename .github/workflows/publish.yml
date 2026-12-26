@@ -2,7 +2,7 @@ name: Publish to pub.dev
 
 # Publishes to pub.dev when a version tag is pushed. Runs in a TAG ref context -
 # the only refType pub.dev's automated publishing authorizes (branch pushes are
-# rejected). release.yml creates the tag on merge (via RELEASE_PAT) to trigger
+# rejected). release.yml creates the tag on merge (via PUB_RELEASE_TOKEN) to trigger
 # this.
 #
 # Uses the Dart team's official reusable publish workflow, which validates with
