@@ -1,6 +1,6 @@
 # AI Agent Guidelines
 
-Last updated: 2026-11-24
+Last updated: 2026-12-26
 
 ---
 
@@ -40,8 +40,8 @@ test/
 
 ### Conventions
 
-- Conventional Commits, imperative subject `<=` 50 chars, no trailing period, no `Co-Authored-By` or `Generated with` trailers.
-- Every PR that changes anything users receive bumps `pubspec.yaml` and adds a matching `CHANGELOG.md` entry. CI gate `version bumped` enforces both, and without the entry `dart pub publish --dry-run` fails, which stops the release workflow before it publishes.
+- Conventional Commits, imperative subject `<=` 50 chars, no trailing period, no `Co-Authored-By` or `Generated with` trailers. `.gitmessage` holds the format.
+- Every PR that changes anything users receive bumps `pubspec.yaml` and adds a matching `CHANGELOG.md` entry. CI gate `version bumped` enforces both, and without the entry `dart pub publish --dry-run` fails, which stops the release workflow before it publishes. The gate skips Dependabot PRs. Such a merge releases nothing until a later PR bumps the version.
 - The PR title becomes the squash commit message.
 - `master` is protected: PR required, squash-only merges.
 - The README documents **shipped features only** - no roadmap, no plans. Every Dart block in it, except the `// 2.x` one showing the old API (which cannot compile), must also be in `test/readme_snippets.dart`, verbatim, or `readme_test.dart` fails. Link repository files by absolute GitHub URL, because pub.dev drops relative links. `readme_test.dart` checks this.
@@ -54,6 +54,7 @@ test/
 - **`Plural.select` keeps intl's explicit-number cases on.** An exact count of 1 must reach `one` even where CLDR has no `one` category, which is how Korean keeps `일분`. Turning them off would also be wrong the other way. With them on, a table must hold only the categories that its language uses. Otherwise a count of 2 hits `two` in languages that have none.
 - **Const maps reject duplicate keys, even through spreads.** A generated `LongUnits` map must never contain a unit that its hand-written locale file also defines. `longUnitsFor` in `tool/cldr/generate.dart` owns that split.
 - **Never hand-edit `lib/src/locales/cldr/*.g.dart` or `test/golden/v2_outputs.json`.** For a CLDR update, bump `version` in `tool/cldr/generate.dart`, run `dart run tool/cldr/generate.dart --fetch`, and read the parity test's diff. A wrong CLDR string goes in the generator's `errata`, whose guard test fails once CLDR fixes it.
+- **`.github/workflows/actions.lock` is generated.** If you add, remove or change a `uses:` line, run `gh actions-lock --no-narrow` and commit both files. Without `--no-narrow`, the tool replaces the SHA pins with tags. Without a matching entry, GitHub rejects the workflow. Install the tool with `gh extension install github/gh-actions-lock`. Dependabot updates the lockfile in its own PRs. `.fvmrc` holds the exact Flutter version, and Dependabot does not update it.
 - **`oc` is skipped by name**, because CLDR's Occitan data is its root locale's placeholders. The parity test fails the day that changes, which is the cue to generate it.
 - **`fa` and `ur` strings start with U+202B**, kept byte-for-byte from 2.x. The generator and the locale files write it as `\u{202b}` so it stays visible.
 - **Unknown locales must never throw at format time.** Apps pass device locales straight in.
