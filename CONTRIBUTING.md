@@ -15,6 +15,7 @@ git clone https://github.com/nixrajput/get_time_ago.git
 cd get_time_ago
 flutter pub get
 git config core.hooksPath .githooks   # optional: runs the checks below before each push
+git config commit.template .gitmessage # optional: shows the commit format
 ```
 
 `flutter pub get` resolves the example app too.
