@@ -1,6 +1,6 @@
 # AI Agent Guidelines
 
-Last updated: 2026-12-26
+Last updated: 2026-12-27
 
 ---
 
@@ -36,7 +36,7 @@ test/
 
 ### The checks
 
-`dart format --output=none --set-exit-if-changed .`, `dart analyze`, `TZ=Asia/Kolkata dart test`, `(cd example && flutter test)`, `dart pub publish --dry-run`. CI's `build` job runs the first four, plus the tests again in a browser (`dart test -p chrome`, then with `-c dart2wasm`) and a 100% coverage gate (`scripts/coverage.sh 100`). The `floor` job repeats analyze and test on Dart 3.13.0, the SDK floor. The tests run in a non-UTC zone because UTC dates must render in local time. `.githooks/pre-push` runs them too (`git config core.hooksPath .githooks`). On every PR to `master`, `example.yml` builds the example app for Android, iOS, macOS, Windows, Linux and web (JS and Wasm). The example's native icons come from `example/assets/icon` via `cd example && dart run flutter_launcher_icons`.
+`dart format --output=none --set-exit-if-changed .`, `dart analyze`, `TZ=Asia/Kolkata dart test`, `(cd example && flutter test)`, `dart pub publish --dry-run`. CI's `build` job runs the first four, plus the tests again in a browser (`dart test -p chrome`, then with `-c dart2wasm`) and a 100% coverage gate (`scripts/coverage.sh 100`). The `floor` job repeats analyze and test on Dart 3.13.0, the SDK floor. The tests run in a non-UTC zone because UTC dates must render in local time. `.githooks/pre-push` runs them too (`git config core.hooksPath .githooks`). On every PR to `master`, `example.yml` builds the example app for Android, iOS, macOS, Windows, Linux and web (JS and Wasm). If the same files already passed, the PR skips these builds. A push to `master` never skips them. The job `example` is the gate for all seven builds. The example's native icons come from `example/assets/icon` via `cd example && dart run flutter_launcher_icons`.
 
 ### Conventions
 
@@ -55,6 +55,7 @@ test/
 - **Const maps reject duplicate keys, even through spreads.** A generated `LongUnits` map must never contain a unit that its hand-written locale file also defines. `longUnitsFor` in `tool/cldr/generate.dart` owns that split.
 - **Never hand-edit `lib/src/locales/cldr/*.g.dart` or `test/golden/v2_outputs.json`.** For a CLDR update, bump `version` in `tool/cldr/generate.dart`, run `dart run tool/cldr/generate.dart --fetch`, and read the parity test's diff. A wrong CLDR string goes in the generator's `errata`, whose guard test fails once CLDR fixes it.
 - **`.github/workflows/actions.lock` is generated.** If you add, remove or change a `uses:` line, run `gh actions-lock --no-narrow` and commit both files. Without `--no-narrow`, the tool replaces the SHA pins with tags. Without a matching entry, GitHub rejects the workflow. Install the tool with `gh extension install github/gh-actions-lock`. Dependabot updates the lockfile in its own PRs. `.fvmrc` holds the exact Flutter version, and Dependabot does not update it.
+- **`example.yml` has a list of files that cannot change a build.** Every other path counts as code. Add a path to that list only if no example build reads it. `LICENSE` is not on the list, because Flutter puts it into the app. A passed build is remembered until GitHub drops its cache entry. To force a new build on a PR, delete the entry `example-passed-...` with `gh cache delete`.
 - **`oc` is skipped by name**, because CLDR's Occitan data is its root locale's placeholders. The parity test fails the day that changes, which is the cue to generate it.
 - **`fa` and `ur` strings start with U+202B**, kept byte-for-byte from 2.x. The generator and the locale files write it as `\u{202b}` so it stays visible.
 - **Unknown locales must never throw at format time.** Apps pass device locales straight in.

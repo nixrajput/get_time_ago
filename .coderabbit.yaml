@@ -1,3 +1,6 @@
+# Everything that is not set here comes from the CodeRabbit web settings.
+inheritance: true
+
 # Vendored CLDR data and the 2.4.1 golden fixture, pinned by the parity and
 # golden tests. The generated locale tables stay in review.
 reviews:
