@@ -69,3 +69,5 @@ Bugs and feature requests go to [Issues](https://github.com/nixrajput/get_time_a
 ## Thank you
 
 Every issue, repro, and PR makes this project more useful. Thanks for taking the time.
+
+Test line for the CI, removed before the merge.
