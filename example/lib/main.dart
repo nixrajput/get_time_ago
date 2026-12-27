@@ -28,5 +28,3 @@ class _ExampleAppState extends State<ExampleApp> {
     ),
   );
 }
-
-int brokenOnPurpose() => "not a number";
