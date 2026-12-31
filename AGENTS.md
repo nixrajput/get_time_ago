@@ -1,6 +1,6 @@
 # AI Agent Guidelines
 
-Last updated: 2026-12-27
+Last updated: 2026-12-31
 
 ---
 
@@ -14,7 +14,7 @@ Last updated: 2026-12-27
 | Runtime deps  | one: `intl` at `>=0.19.0 <0.21.0`, covering Flutter 3.47's `intl ^0.20.3` requirement                                  |
 | Tests         | `package:test` on an injected clock, a golden against 2.4.1, a parity test against pinned CLDR, a README snippet guard |
 | Lint / format | `package:lints` recommended, plus `avoid_print` and `public_member_api_docs`                                           |
-| Publishing    | pub.dev, tag-triggered via the `PUB_RELEASE_TOKEN` secret                                                              |
+| Publishing    | pub.dev, from a version tag that `release.yml` creates. No stored token                                                |
 
 ### Layout
 
@@ -251,5 +251,8 @@ When the work is complete, state what changed and why. Do not only say that it i
 
 - WARNING: **Never** merge a PR or publish to pub.dev without explicit approval. A merge to `master` triggers the tag and the pub.dev publish in one shot. A published version number can never be reused or unpublished.
 - A publish run can exit non-zero **after** it publishes successfully. A red Publish check means "check pub.dev for the version", not "it failed".
+- After a merge, `release.yml` creates the tag `v<version>`, starts `publish.yml` on that tag, and creates the GitHub Release. It uses only `GITHUB_TOKEN`. Never add a stored token for this.
+- On pub.dev, the package must allow publishing from both events, `push` and `workflow_dispatch`. Without `workflow_dispatch`, pub.dev refuses each publish that `release.yml` starts.
+- If a version is missing on pub.dev, read the failed run first. `CONTRIBUTING.md` has the steps under "Releases". Never move or delete a version tag.
 
 ---

@@ -44,6 +44,22 @@ The tests run in a non-UTC zone because UTC dates must render in local time. CI 
 5. **Update the docs.** If behaviour a user can see changes, the README changes in the same PR.
 6. **Open the PR.** Fill in the template. The PR title becomes the squash commit message on merge, so write it in Conventional Commit form (`feat: add Swahili`) and keep it under ~50 characters.
 
+## Releases
+
+Maintainers release by merging a PR that raises the version. After the merge, `release.yml` does three steps:
+
+1. It creates the tag `v<version>`.
+2. It starts `publish.yml` on that tag, which publishes to pub.dev.
+3. It creates the GitHub Release.
+
+No step needs a stored token. If the tag exists, a merge releases nothing. A maintainer can also push a version tag by hand, and `publish.yml` then starts from the tag.
+
+If a release fails, look for the version on pub.dev first. A publish run can fail after pub.dev has accepted the version.
+
+- **pub.dev does not have the version, and the package itself is fine** (for example, pub.dev or GitHub was down): run the Release workflow by hand on `master`, with `gh workflow run release.yml --ref master`. It does only what is missing: the tag, the publish or the GitHub Release. This works while `master` still has that version.
+- **The package itself is the problem** (for example, the dry run found an error): fix it and release the next version. The tag stays on the old commit, so a new run publishes the same files.
+- **pub.dev has the version, but the GitHub Release is missing:** run the Release workflow by hand. It creates only the GitHub Release.
+
 ## Adding or fixing a locale
 
 Each locale is a table in `lib/src/locales/<code>.dart`, registered in `lib/src/locales/registry.dart`. Long-style wording for the second, minute, hour and day of the 2.x locales lives in those files; every short and narrow string, and every week, month and year string, is generated from CLDR.
